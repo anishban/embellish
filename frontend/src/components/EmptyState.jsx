@@ -1,0 +1,1 @@
+import {Link} from 'react-router-dom';export default function EmptyState({title}){return <div className="empty"><h2>{title}</h2><p>There is nothing here just yet.</p><Link className="button" to="/">Continue shopping</Link></div>}

@@ -1,0 +1,1 @@
+export default function QuantitySelector({value,onChange,max=99}){return <span className="quantity"><button onClick={()=>onChange(value-1)}>−</button><b>{value}</b><button onClick={()=>onChange(value+1)} disabled={value>=max}>+</button></span>}

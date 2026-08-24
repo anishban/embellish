@@ -1,0 +1,1 @@
+import {api} from './api';export const signup=data=>api.post('/auth/signup',{name:data.name,phone:data.phone,email:data.email,password:data.password});export const login=(phone,password)=>api.post('/auth/login',{phone,password});

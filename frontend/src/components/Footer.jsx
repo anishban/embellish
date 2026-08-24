@@ -1,0 +1,1 @@
+export default function Footer(){return <footer><div><strong>Contact us</strong><br/><a href="tel:+918368608959">+91 83686 08959</a> · <a href="mailto:embellish.kolkata@gmail.com">embellish.kolkata@gmail.com</a></div><p>© 2026 Embellish · Handpicked sarees for every story.</p></footer>}

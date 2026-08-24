@@ -1,0 +1,8 @@
+from datetime import datetime
+from extensions import db
+class CancellationRequest(db.Model):
+    __tablename__='cancellation_requests'; id=db.Column(db.Integer,primary_key=True); receipt_id=db.Column(db.Integer,db.ForeignKey('receipts.id'),nullable=False); user_id=db.Column(db.Integer,db.ForeignKey('users.id'),nullable=False); reason=db.Column(db.Text,nullable=False); status=db.Column(db.String(20),default='pending',nullable=False); requested_at=db.Column(db.DateTime,default=datetime.utcnow,nullable=False); resolved_at=db.Column(db.DateTime); owner_notes=db.Column(db.Text)
+class CustomerRequest(db.Model):
+    __tablename__='customer_requests'; id=db.Column(db.Integer,primary_key=True); user_id=db.Column(db.Integer,db.ForeignKey('users.id'),nullable=False); subject=db.Column(db.String(160),nullable=False); description=db.Column(db.Text,nullable=False); status=db.Column(db.String(20),default='pending',nullable=False); created_at=db.Column(db.DateTime,default=datetime.utcnow,nullable=False); resolved_at=db.Column(db.DateTime); owner_response=db.Column(db.Text)
+class Complaint(db.Model):
+    __tablename__='complaints'; id=db.Column(db.Integer,primary_key=True); user_id=db.Column(db.Integer,db.ForeignKey('users.id'),nullable=False); receipt_id=db.Column(db.Integer,db.ForeignKey('receipts.id')); subject=db.Column(db.String(160),nullable=False); description=db.Column(db.Text,nullable=False); status=db.Column(db.String(20),default='pending',nullable=False); created_at=db.Column(db.DateTime,default=datetime.utcnow,nullable=False); resolved_at=db.Column(db.DateTime); owner_response=db.Column(db.Text)

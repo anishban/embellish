@@ -1,0 +1,1 @@
+import {useStore} from '../context/StoreContext';import ProductGrid from '../components/ProductGrid';import EmptyState from '../components/EmptyState';export default function Wishlist(){const {wishlist}=useStore();return <section><h1>Wishlist</h1>{wishlist.length?<ProductGrid products={wishlist}/>:<EmptyState title="Your wishlist is quiet"/>}</section>}
